@@ -1,0 +1,22 @@
+RGF,Address,Register Name,Bits,Field,Type,Reset,Description
+IMG,0x0,IMG_STATUS,[9:0],HEIGHT,RO,0x100,Image height in pixels (256)
+IMG,0x0,IMG_STATUS,[19:10],WIDTH,RO,0x100,Image width in pixels (256)
+IMG,0x0,IMG_STATUS,[20],READY,RO,0x1,Image ready (ROMs initialised); always 1 in this build
+IMG,0x0,IMG_STATUS,[31:21],RESERVED,RO,0x0,Reserved
+IMG,0x1,IMG_TX_MONITOR,[9:0],ROW_CNT,RO,0x0,Current row index of the pixel being transmitted
+IMG,0x1,IMG_TX_MONITOR,[19:10],COL_CNT,RO,0x0,Current column index of the pixel being transmitted
+IMG,0x1,IMG_TX_MONITOR,[20],COMPLETE,RO,0x0,Sticky - set when the full image has been streamed; cleared on new start
+IMG,0x1,IMG_TX_MONITOR,[21],ERROR,RO,0x0,Sticky - set on transfer error; cleared on new start
+IMG,0x1,IMG_TX_MONITOR,[31:22],RESERVED,RO,0x0,Reserved
+IMG,0x2,IMG_CTRL,[0],START,RW1S,0x0,Write 1 to initiate image transfer (only honoured when not busy and ERROR=0). Hardware self-clears.
+IMG,0x2,IMG_CTRL,[31:1],RESERVED,RO,0x0,Reserved
+FIFO,0x3,FIFO_FLAGS,[4:0],COUNT,RO,0x0,Live FIFO occupancy
+FIFO,0x3,FIFO_FLAGS,[5],EMPTY,RO,0x1,Set when FIFO is empty
+FIFO,0x3,FIFO_FLAGS,[6],FULL,RO,0x0,Set when FIFO is full
+FIFO,0x3,FIFO_FLAGS,[7],ALMOST_EMPTY,RO,0x1,Set when count <= almost-empty threshold
+FIFO,0x3,FIFO_FLAGS,[8],ALMOST_FULL,RO,0x0,Set when count >= almost-full threshold
+FIFO,0x3,FIFO_FLAGS,[31:9],RESERVED,RO,0x0,Reserved
+FIFO,0x4,FIFO_AF_TH,[4:0],THRESHOLD,RW,0x0C,Almost-full threshold (default 12 - leaves headroom for the 4-pixel ROM burst in flight)
+FIFO,0x4,FIFO_AF_TH,[31:5],RESERVED,RO,0x0,Reserved
+FIFO,0x5,FIFO_AE_TH,[4:0],THRESHOLD,RW,0x04,Almost-empty threshold (default 4 - resumes ROM reads with comfortable margin)
+FIFO,0x5,FIFO_AE_TH,[31:5],RESERVED,RO,0x0,Reserved
